@@ -1,0 +1,87 @@
+import { NavMain } from '@/components/nav-main';
+import { NavUser } from '@/components/nav-user';
+import {
+    Sidebar,
+    SidebarContent,
+    SidebarFooter,
+    SidebarHeader,
+    SidebarMenu,
+    SidebarMenuButton,
+    SidebarMenuItem,
+} from '@/components/ui/sidebar';
+import { dashboard } from '@/routes';
+import { NavGroup } from '@/types';
+import { Link } from '@inertiajs/react';
+import { ClipboardList, LayoutGrid, ListTodo } from 'lucide-react';
+import AppLogo from './app-logo';
+import tugas from '@/routes/tugas';
+import listTugas from '@/routes/listTugas';
+
+const mainNavItems: NavGroup[] = [
+    {
+        label: 'Platform',
+        items: [
+            {
+                title: 'Dashboard',
+                href: dashboard().url,
+                icon: LayoutGrid,
+            },
+        ],
+    },
+    {
+        label: 'List Tugas',
+        items: [
+            {
+                title: 'List Tugas',
+                href: listTugas.index().url,
+                icon: ClipboardList,
+            },
+            {
+                title: 'Buat List Tugas',
+                href: listTugas.create().url,
+                icon: ListTodo
+            },
+        ],
+    },
+    {
+        label: 'Tugas',
+        items: [
+            {
+                title: 'Tugas',
+                href: tugas.index().url,
+                icon: ClipboardList,
+            },
+            {
+                title: 'Buat Tugas',
+                href: tugas.create().url,
+                icon: ListTodo
+            }
+        ],
+    },
+];
+
+export function AppSidebar() {
+    return (
+        <Sidebar collapsible="icon" variant="inset">
+            <SidebarHeader>
+                <SidebarMenu>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton size="lg" asChild>
+                            <Link href={dashboard()} prefetch>
+                                <AppLogo />
+                            </Link>
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </SidebarMenu>
+            </SidebarHeader>
+
+            <SidebarContent>
+                <NavMain group={mainNavItems}/>
+            </SidebarContent>
+
+            <SidebarFooter>
+                <NavUser />
+            </SidebarFooter>
+        </Sidebar>
+    );
+}
