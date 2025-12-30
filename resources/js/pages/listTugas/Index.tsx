@@ -1,13 +1,13 @@
-import { Button } from '@/components/ui/button';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
 import AppLayout from '@/layouts/app-layout';
-import listTugas from '@/routes/listTugas';
+import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Button } from '@/components/ui/button';
+import KonfirmasiDelete from '@/components/tambahan/confirm-delete';
+import { useState } from 'react';
+import { Eye, PenBox, PlusCircle, Trash2 } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
 import { type BreadcrumbItem } from '@/types';
 import { itemListTugas } from '@/types/custom/tugas';
-import { Head, Link, router } from '@inertiajs/react';
-import { Eye, Pencil, Trash2 } from 'lucide-react';
-import { useState } from 'react';
-import KonfirmasiModal from '@/components/tambahan/confirm-delete';
+import listTugas from '@/routes/listTugas';
 
 const breadcrumbs: BreadcrumbItem[] = [
     {
@@ -21,12 +21,7 @@ type PageProps = {
 };
 
 export default function Index( {list_tugas} : PageProps ) {
-    // const handelDelete = (id: number) => { 
-    //     if (confirm("Are you sure you want to delete this item?")) {
-    //         listTugas.destroy(id);
-    //     }
-    // }
-    const [openModal, setOpenModal] = useState(false)
+  const [openModal, setOpenModal] = useState(false)
   const [selectedId, setSelectedId] = useState<number | null>(null)
 
   const handelDelete = (id: number) => {
@@ -53,7 +48,7 @@ export default function Index( {list_tugas} : PageProps ) {
                         <div className="flex justify-between mb-3">
                             <h1 className='text-2xl font-bold'>Daftar Tugas</h1>
                             <Link href={listTugas.create()} >
-                                <Button className='text-lg cursor-pointer hover:bg-gray-900'>+ Tambah Tugas</Button>
+                                <Button className='text-lg cursor-pointer hover:bg-gray-900'><PlusCircle /> Tambah Tugas</Button>
                             </Link>
                         </div>
                         <div className=' overflow-auto'>
@@ -65,49 +60,48 @@ export default function Index( {list_tugas} : PageProps ) {
                                             <th>judul</th>
                                             <th>id</th>
                                             <th>deskripsi</th>
-                                            <th>petugas</th>
+                                            <th>user</th>
                                             <th>aksi</th>
                                         </tr>
                                     </thead>
                                     <tbody className='text-center'>
-                                        {list_tugas.map(({id, judul, deskripsi, user_id}, index) => (
+                                        {list_tugas.map(({id, judul, deskripsi, user_id}, i) => (
                                         <tr key={id}>
-                                            <td>{index + 1}</td>
+                                            <td>{i + 1}</td>
                                             <td>{judul}</td>
                                             <td>{id}</td>
                                             <td>{deskripsi}</td>
                                             <td>{user_id}</td>
                                             <td>
                                                 <div className='flex gap-3 items-center justify-center'>
-                                                    <Link href={listTugas.show(id)} className='p-1 rounded-lg bg-blue-500 text-white cursor-pointer'>
+                                                    <Link href={listTugas.show(id)} className='p-1 rounded-md bg-blue-500 hover:bg-blue-600 duration-300 text-white cursor-pointer'>
                                                         <Eye />
                                                     </Link>
-                                                    <Link href={listTugas.edit(id)} className='p-1 rounded-lg bg-gray-500 text-gray-800 cursor-pointer'>
-                                                        <Pencil />
+                                                    <Link href={listTugas.edit(id)} className='p-1 rounded-md bg-gray-500 hover:bg-gray-600 text-gray-800 duration-300 cursor-pointer'>
+                                                        <PenBox />
                                                     </Link>
-                                                    <span 
-                                                      onClick={() => handelDelete(id)} 
-                                                      className='p-1 rounded-lg bg-red-500 text-white cursor-pointer'
+                                                    <span
+                                                      onClick={() => handelDelete(id)}
+                                                      className='p-1 rounded-md bg-red-500 hover:bg-red-600 duration-300 text-white cursor-pointer'
                                                     >
                                                         <Trash2 />
-                                                    </span>                                                
+                                                    </span>
                                                 </div>
-                                            </td>                                        
+                                            </td>
                                         </tr>
                                         ))}
-                                    </tbody>   
+                                    </tbody>
                                 </table>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-            <KonfirmasiModal 
-                open={openModal} 
-                onClose={() => setOpenModal(false)} 
-                onConfirm={confirmDelete} 
+            <KonfirmasiDelete
+                open={openModal}
+                onClose={() => setOpenModal(false)}
+                onConfirm={confirmDelete}
             />
-
         </AppLayout>
     );
 }

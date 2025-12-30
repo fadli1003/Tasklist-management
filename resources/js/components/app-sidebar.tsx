@@ -1,3 +1,4 @@
+import AppLogo from '@/components/app-logo';
 import { NavMain } from '@/components/nav-main';
 import { NavUser } from '@/components/nav-user';
 import {
@@ -12,10 +13,10 @@ import {
 import { dashboard } from '@/routes';
 import { NavGroup } from '@/types';
 import { Link } from '@inertiajs/react';
-import { ClipboardList, LayoutGrid, ListTodo } from 'lucide-react';
-import AppLogo from './app-logo';
+import { LayoutGrid, ClipboardList, ListTodo, UserPlus2, UserRound, } from 'lucide-react';
 import tugas from '@/routes/tugas';
 import listTugas from '@/routes/listTugas';
+import user from '@/routes/user';
 
 const mainNavItems: NavGroup[] = [
     {
@@ -37,7 +38,7 @@ const mainNavItems: NavGroup[] = [
                 icon: ClipboardList,
             },
             {
-                title: 'Buat List Tugas',
+                title: 'Tambah List Tugas',
                 href: listTugas.create().url,
                 icon: ListTodo
             },
@@ -52,10 +53,25 @@ const mainNavItems: NavGroup[] = [
                 icon: ClipboardList,
             },
             {
-                title: 'Buat Tugas',
+                title: 'Tambah Tugas',
                 href: tugas.create().url,
                 icon: ListTodo
             }
+        ],
+    },
+    {
+        label: 'User',
+        items: [
+            {
+                title: 'User',
+                href: '/user',
+                icon: UserRound,
+            },
+            {
+                title: 'Tambah User',
+                href: user.create().url,
+                icon: UserPlus2
+            },
         ],
     },
 ];
